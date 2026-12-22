@@ -52,9 +52,30 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
+        id: gradle
         run: |
+          set -o pipefail
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          # Full log is saved to gradle.log; the exit code of Gradle is kept by pipefail.
+          ./gradlew assembleDebug --console=plain 2>&1 | tee gradle.log
+
+      - name: Show compile errors (summary and end of log)
+        if: failure()
+        run: |
+          set +e
+          ERRORS=$(grep -E '^e: |What went wrong|Execution failed|Could not ' -A2 gradle.log | head -n 150)
+          if [ -z "$ERRORS" ]; then
+            ERRORS=$(tail -n 60 gradle.log)
+          fi
+          echo "----- ERRORS -----"
+          echo "$ERRORS"
+          {
+            echo "## Build failed"
+            echo ""
+            echo '```'
+            echo "$ERRORS"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Rename APK
         env:
