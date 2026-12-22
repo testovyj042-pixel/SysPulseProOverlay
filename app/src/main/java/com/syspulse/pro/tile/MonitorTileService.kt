@@ -18,8 +18,8 @@ class MonitorTileService : TileService() {
         refresh(OverlayService.running.value)
     }
 
-    override fun onClickTile() {
-        super.onClickTile()
+    override fun onClick() {
+        super.onClick()
         if (!Settings.canDrawOverlays(this)) {
             openAppForPermission()
             return

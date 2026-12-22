@@ -55,8 +55,19 @@ object ShizukuManager {
         return false
     }
 
-    /** Opens a remote `sh` process running with Shizuku privileges, or null if unavailable. */
+    /**
+     * Opens a remote `sh` process running with Shizuku privileges, or null if unavailable.
+     * Shizuku.newProcess is private in API 13.x, so it is reached through reflection.
+     */
     fun openShell(): PersistentShell? = runCatching {
-        PersistentShell.wrap(Shizuku.newProcess(arrayOf("sh"), null, null))
+        val method = Shizuku::class.java.getDeclaredMethod(
+            "newProcess",
+            Array<String>::class.java,
+            Array<String>::class.java,
+            String::class.java
+        )
+        method.isAccessible = true
+        val process = method.invoke(null, arrayOf("sh"), null, null) as Process
+        PersistentShell.wrap(process)
     }.getOrNull()
 }
