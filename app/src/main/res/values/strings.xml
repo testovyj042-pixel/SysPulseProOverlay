@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SysPulse Pro</string>
+    <string name="tile_label">SysPulse</string>
+    <string name="notif_channel_name">Системный монитор</string>
+    <string name="notif_title">SysPulse Pro активен</string>
+    <string name="notif_text">Плавающий монитор работает поверх окон</string>
+    <string name="overlay_permission_missing">Нет разрешения «Поверх других окон»</string>
+</resources>
